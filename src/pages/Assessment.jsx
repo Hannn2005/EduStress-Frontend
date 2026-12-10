@@ -4,7 +4,6 @@ import { motion } from "motion/react";
 import { AlertCircle, Loader2, Send } from "lucide-react";
 import { PARAMETERS } from "../data/parameters";
 
-const API_URL = import.meta.env.VITE_API_URL
 
 export default function Assessment() {
   const navigate = useNavigate();
@@ -25,7 +24,7 @@ export default function Assessment() {
     setError("");
 
     try {
-      const res = await fetch(`${API_URL}/predict`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(answers),
